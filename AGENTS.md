@@ -7,23 +7,27 @@ SnapFlow is a modern web application built with React Router 7 framework mode, T
 ## Technology Stack
 
 ### Core Framework
+
 - **React 19** - Latest React with modern features (no forwardRef needed)
 - **React Router 7** - Framework mode with file-based routing, loaders, actions
 - **TypeScript 5.7+** - Strict mode enabled for maximum type safety
 - **Vite 6** - Lightning-fast build tool and dev server
 
 ### Styling
+
 - **Tailwind CSS v4** - CSS-first configuration with `@theme` directive
 - **Design System** - OKLCH color space for better color perception
 - **Dark Mode** - Class-based dark mode with system preference detection
 - **Responsive** - Mobile-first responsive design
 
 ### Code Quality
+
 - **ESLint 9** - Flat config format with TypeScript, React, React Hooks plugins
 - **Prettier 3** - Consistent code formatting (2-space indent, LF line endings)
 - **TypeScript strict** - No implicit any, strict null checks, etc.
 
 ### Package Manager
+
 - **Yarn 1.x** - Classic Yarn for dependency management
 
 ## Project Structure
@@ -103,6 +107,7 @@ See `.agents/skills/tailwind-design-system/` for component patterns.
 ### Code Style
 
 From `.editorconfig`:
+
 - 2-space indentation
 - LF line endings (Unix-style)
 - UTF-8 encoding
@@ -155,6 +160,7 @@ yarn format    # Format code with Prettier
 ```
 
 These commands should be run:
+
 - After creating or modifying any TypeScript/JavaScript files
 - After creating or modifying React components
 - Before committing code changes
@@ -227,6 +233,7 @@ touch app/components/ui/button.tsx
 ## Git Workflow
 
 The project uses conventional commits:
+
 - `feat:` - New features
 - `fix:` - Bug fixes
 - `docs:` - Documentation changes
