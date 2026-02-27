@@ -42,17 +42,17 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <header className="border-b border-border bg-card">
+    <div className="flex min-h-screen flex-col">
+      <header className="border-border bg-card border-b">
         <nav className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-8">
-              <h1 className="text-xl font-semibold text-foreground">SnapFlow</h1>
-              <div className="hidden md:flex gap-6">
+              <h1 className="text-foreground text-xl font-semibold">SnapFlow</h1>
+              <div className="hidden gap-6 md:flex">
                 <NavLink
                   to="/"
                   className={({ isActive }) =>
-                    `text-sm font-medium transition-colors hover:text-primary ${
+                    `hover:text-primary text-sm font-medium transition-colors ${
                       isActive ? "text-foreground" : "text-muted-foreground"
                     }`
                   }
@@ -62,7 +62,7 @@ export default function App() {
                 <NavLink
                   to="/about"
                   className={({ isActive }) =>
-                    `text-sm font-medium transition-colors hover:text-primary ${
+                    `hover:text-primary text-sm font-medium transition-colors ${
                       isActive ? "text-foreground" : "text-muted-foreground"
                     }`
                   }
@@ -73,12 +73,12 @@ export default function App() {
             </div>
             <button
               onClick={toggleDark}
-              className="p-2 rounded-md hover:bg-accent transition-colors"
+              className="hover:bg-accent rounded-md p-2 transition-colors"
               aria-label="Toggle dark mode"
             >
               {isDark ? (
                 <svg
-                  className="w-5 h-5"
+                  className="h-5 w-5"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -92,7 +92,7 @@ export default function App() {
                 </svg>
               ) : (
                 <svg
-                  className="w-5 h-5"
+                  className="h-5 w-5"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -107,11 +107,11 @@ export default function App() {
               )}
             </button>
           </div>
-          <div className="md:hidden flex gap-4 mt-4">
+          <div className="mt-4 flex gap-4 md:hidden">
             <NavLink
               to="/"
               className={({ isActive }) =>
-                `text-sm font-medium transition-colors hover:text-primary ${
+                `hover:text-primary text-sm font-medium transition-colors ${
                   isActive ? "text-foreground" : "text-muted-foreground"
                 }`
               }
@@ -121,7 +121,7 @@ export default function App() {
             <NavLink
               to="/about"
               className={({ isActive }) =>
-                `text-sm font-medium transition-colors hover:text-primary ${
+                `hover:text-primary text-sm font-medium transition-colors ${
                   isActive ? "text-foreground" : "text-muted-foreground"
                 }`
               }
@@ -136,9 +136,9 @@ export default function App() {
         <Outlet />
       </main>
 
-      <footer className="border-t border-border bg-card mt-auto">
+      <footer className="border-border bg-card mt-auto border-t">
         <div className="container mx-auto px-4 py-6">
-          <p className="text-center text-sm text-muted-foreground">
+          <p className="text-muted-foreground text-center text-sm">
             © 2026 SnapFlow. Built with React Router & Tailwind CSS.
           </p>
         </div>

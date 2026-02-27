@@ -8,22 +8,22 @@ export function meta() {
 export default function Home() {
   return (
     <div className="container mx-auto px-4 py-16">
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-6xl font-bold mb-4 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+      <div className="mx-auto max-w-4xl">
+        <div className="mb-12 text-center">
+          <h1 className="from-primary to-accent mb-4 bg-gradient-to-r bg-clip-text text-4xl font-bold text-transparent md:text-6xl">
             Welcome to SnapFlow
           </h1>
-          <p className="text-xl text-muted-foreground">
+          <p className="text-muted-foreground text-xl">
             A modern React Router framework website with TypeScript, Tailwind CSS, and
             dark mode support
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8 mt-16">
-          <div className="p-6 rounded-lg border border-border bg-card hover:shadow-lg transition-shadow">
-            <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+        <div className="mt-16 grid gap-8 md:grid-cols-3">
+          <div className="border-border bg-card rounded-lg border p-6 transition-shadow hover:shadow-lg">
+            <div className="bg-primary/10 mb-4 flex h-12 w-12 items-center justify-center rounded-lg">
               <svg
-                className="w-6 h-6 text-primary"
+                className="text-primary h-6 w-6"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -36,17 +36,17 @@ export default function Home() {
                 />
               </svg>
             </div>
-            <h3 className="text-lg font-semibold mb-2">Fast & Modern</h3>
-            <p className="text-sm text-muted-foreground">
+            <h3 className="mb-2 text-lg font-semibold">Fast & Modern</h3>
+            <p className="text-muted-foreground text-sm">
               Built with React Router 7 framework mode and Vite for lightning-fast
               development and production builds.
             </p>
           </div>
 
-          <div className="p-6 rounded-lg border border-border bg-card hover:shadow-lg transition-shadow">
-            <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+          <div className="border-border bg-card rounded-lg border p-6 transition-shadow hover:shadow-lg">
+            <div className="bg-primary/10 mb-4 flex h-12 w-12 items-center justify-center rounded-lg">
               <svg
-                className="w-6 h-6 text-primary"
+                className="text-primary h-6 w-6"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -59,17 +59,17 @@ export default function Home() {
                 />
               </svg>
             </div>
-            <h3 className="text-lg font-semibold mb-2">Beautiful Design</h3>
-            <p className="text-sm text-muted-foreground">
+            <h3 className="mb-2 text-lg font-semibold">Beautiful Design</h3>
+            <p className="text-muted-foreground text-sm">
               Styled with Tailwind CSS v4, featuring dark mode support and fully
               responsive design for all devices.
             </p>
           </div>
 
-          <div className="p-6 rounded-lg border border-border bg-card hover:shadow-lg transition-shadow">
-            <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+          <div className="border-border bg-card rounded-lg border p-6 transition-shadow hover:shadow-lg">
+            <div className="bg-primary/10 mb-4 flex h-12 w-12 items-center justify-center rounded-lg">
               <svg
-                className="w-6 h-6 text-primary"
+                className="text-primary h-6 w-6"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -82,19 +82,19 @@ export default function Home() {
                 />
               </svg>
             </div>
-            <h3 className="text-lg font-semibold mb-2">Type-Safe</h3>
-            <p className="text-sm text-muted-foreground">
+            <h3 className="mb-2 text-lg font-semibold">Type-Safe</h3>
+            <p className="text-muted-foreground text-sm">
               Full TypeScript support with strict mode enabled, ESLint, and Prettier for
               consistent code quality.
             </p>
           </div>
         </div>
 
-        <div className="mt-16 p-8 rounded-lg border border-border bg-card">
-          <h2 className="text-2xl font-semibold mb-4">Getting Started</h2>
-          <div className="space-y-3 text-muted-foreground">
+        <div className="border-border bg-card mt-16 rounded-lg border p-8">
+          <h2 className="mb-4 text-2xl font-semibold">Getting Started</h2>
+          <div className="text-muted-foreground space-y-3">
             <p>This website is built using the latest web development technologies:</p>
-            <ul className="list-disc list-inside space-y-2 ml-4">
+            <ul className="ml-4 list-inside list-disc space-y-2">
               <li>React Router 7 (Framework Mode)</li>
               <li>TypeScript with strict mode</li>
               <li>Tailwind CSS v4 with CSS-first configuration</li>

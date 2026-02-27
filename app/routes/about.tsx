@@ -8,51 +8,51 @@ export function meta() {
 export default function About() {
   return (
     <div className="container mx-auto px-4 py-16">
-      <div className="max-w-3xl mx-auto">
-        <h1 className="text-4xl md:text-5xl font-bold mb-6">About SnapFlow</h1>
+      <div className="mx-auto max-w-3xl">
+        <h1 className="mb-6 text-4xl font-bold md:text-5xl">About SnapFlow</h1>
         <div className="prose prose-lg dark:prose-invert max-w-none">
-          <p className="text-lg text-muted-foreground mb-8">
+          <p className="text-muted-foreground mb-8 text-lg">
             SnapFlow is a modern web application built with the latest technologies and
             best practices in React development.
           </p>
 
           <div className="space-y-8">
-            <section className="p-6 rounded-lg border border-border bg-card">
-              <h2 className="text-2xl font-semibold mb-4">Our Technology Stack</h2>
+            <section className="border-border bg-card rounded-lg border p-6">
+              <h2 className="mb-4 text-2xl font-semibold">Our Technology Stack</h2>
               <p className="text-muted-foreground mb-4">
                 We leverage cutting-edge tools to deliver a fast, reliable, and
                 maintainable application:
               </p>
-              <div className="grid md:grid-cols-2 gap-4">
+              <div className="grid gap-4 md:grid-cols-2">
                 <div>
-                  <h3 className="font-semibold text-foreground mb-2">
+                  <h3 className="text-foreground mb-2 font-semibold">
                     Frontend Framework
                   </h3>
-                  <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
+                  <ul className="text-muted-foreground list-inside list-disc space-y-1 text-sm">
                     <li>React 19 with latest features</li>
                     <li>React Router 7 framework mode</li>
                     <li>TypeScript for type safety</li>
                   </ul>
                 </div>
                 <div>
-                  <h3 className="font-semibold text-foreground mb-2">Styling & UI</h3>
-                  <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
+                  <h3 className="text-foreground mb-2 font-semibold">Styling & UI</h3>
+                  <ul className="text-muted-foreground list-inside list-disc space-y-1 text-sm">
                     <li>Tailwind CSS v4</li>
                     <li>Dark mode support</li>
                     <li>Responsive design</li>
                   </ul>
                 </div>
                 <div>
-                  <h3 className="font-semibold text-foreground mb-2">Build Tools</h3>
-                  <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
+                  <h3 className="text-foreground mb-2 font-semibold">Build Tools</h3>
+                  <ul className="text-muted-foreground list-inside list-disc space-y-1 text-sm">
                     <li>Vite for fast builds</li>
                     <li>Yarn package manager</li>
                     <li>Hot module replacement</li>
                   </ul>
                 </div>
                 <div>
-                  <h3 className="font-semibold text-foreground mb-2">Code Quality</h3>
-                  <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
+                  <h3 className="text-foreground mb-2 font-semibold">Code Quality</h3>
+                  <ul className="text-muted-foreground list-inside list-disc space-y-1 text-sm">
                     <li>ESLint for linting</li>
                     <li>Prettier for formatting</li>
                     <li>TypeScript strict mode</li>
@@ -61,12 +61,12 @@ export default function About() {
               </div>
             </section>
 
-            <section className="p-6 rounded-lg border border-border bg-card">
-              <h2 className="text-2xl font-semibold mb-4">Key Features</h2>
-              <ul className="space-y-3 text-muted-foreground">
+            <section className="border-border bg-card rounded-lg border p-6">
+              <h2 className="mb-4 text-2xl font-semibold">Key Features</h2>
+              <ul className="text-muted-foreground space-y-3">
                 <li className="flex items-start gap-3">
                   <svg
-                    className="w-6 h-6 text-primary mt-0.5 flex-shrink-0"
+                    className="text-primary mt-0.5 h-6 w-6 flex-shrink-0"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -85,7 +85,7 @@ export default function About() {
                 </li>
                 <li className="flex items-start gap-3">
                   <svg
-                    className="w-6 h-6 text-primary mt-0.5 flex-shrink-0"
+                    className="text-primary mt-0.5 h-6 w-6 flex-shrink-0"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -104,7 +104,7 @@ export default function About() {
                 </li>
                 <li className="flex items-start gap-3">
                   <svg
-                    className="w-6 h-6 text-primary mt-0.5 flex-shrink-0"
+                    className="text-primary mt-0.5 h-6 w-6 flex-shrink-0"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -123,7 +123,7 @@ export default function About() {
                 </li>
                 <li className="flex items-start gap-3">
                   <svg
-                    className="w-6 h-6 text-primary mt-0.5 flex-shrink-0"
+                    className="text-primary mt-0.5 h-6 w-6 flex-shrink-0"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -143,29 +143,29 @@ export default function About() {
               </ul>
             </section>
 
-            <section className="p-6 rounded-lg border border-border bg-card">
-              <h2 className="text-2xl font-semibold mb-4">Development Commands</h2>
+            <section className="border-border bg-card rounded-lg border p-6">
+              <h2 className="mb-4 text-2xl font-semibold">Development Commands</h2>
               <div className="space-y-2 font-mono text-sm">
-                <div className="p-3 rounded bg-muted">
+                <div className="bg-muted rounded p-3">
                   <span className="text-muted-foreground">$ </span>
                   <span className="text-foreground">yarn dev</span>
                   <span className="text-muted-foreground ml-4">
                     # Start development server
                   </span>
                 </div>
-                <div className="p-3 rounded bg-muted">
+                <div className="bg-muted rounded p-3">
                   <span className="text-muted-foreground">$ </span>
                   <span className="text-foreground">yarn build</span>
                   <span className="text-muted-foreground ml-4">
                     # Build for production
                   </span>
                 </div>
-                <div className="p-3 rounded bg-muted">
+                <div className="bg-muted rounded p-3">
                   <span className="text-muted-foreground">$ </span>
                   <span className="text-foreground">yarn lint</span>
                   <span className="text-muted-foreground ml-4"># Run ESLint</span>
                 </div>
-                <div className="p-3 rounded bg-muted">
+                <div className="bg-muted rounded p-3">
                   <span className="text-muted-foreground">$ </span>
                   <span className="text-foreground">yarn format</span>
                   <span className="text-muted-foreground ml-4">
