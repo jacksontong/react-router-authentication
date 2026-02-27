@@ -5,6 +5,7 @@
 /build
 /dist
 /.react-router
+sqlite.db
 
 # Environment variables
 .env

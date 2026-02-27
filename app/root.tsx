@@ -1,5 +1,6 @@
 import { Links, Meta, Outlet, Scripts, ScrollRestoration, NavLink } from "react-router";
 import { useEffect, useState } from "react";
+import { authClient } from "@/lib/auth.client";
 import "./app.css";
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -22,6 +23,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
 export default function App() {
   const [isDark, setIsDark] = useState(false);
+  const { data: session } = authClient.useSession();
 
   useEffect(() => {
     // Check system preference on mount
@@ -39,6 +41,10 @@ export default function App() {
     setIsDark(!isDark);
     document.documentElement.classList.toggle("dark");
     localStorage.setItem("theme", !isDark ? "dark" : "light");
+  };
+
+  const handleSignOut = async () => {
+    await authClient.signOut();
   };
 
   return (
@@ -69,6 +75,49 @@ export default function App() {
                 >
                   About
                 </NavLink>
+                {session ? (
+                  <>
+                    <NavLink
+                      to="/profile"
+                      className={({ isActive }) =>
+                        `hover:text-primary text-sm font-medium transition-colors ${
+                          isActive ? "text-foreground" : "text-muted-foreground"
+                        }`
+                      }
+                    >
+                      Profile
+                    </NavLink>
+                    <button
+                      onClick={handleSignOut}
+                      className="hover:text-primary text-muted-foreground text-sm font-medium transition-colors"
+                    >
+                      Logout
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <NavLink
+                      to="/login"
+                      className={({ isActive }) =>
+                        `hover:text-primary text-sm font-medium transition-colors ${
+                          isActive ? "text-foreground" : "text-muted-foreground"
+                        }`
+                      }
+                    >
+                      Login
+                    </NavLink>
+                    <NavLink
+                      to="/signup"
+                      className={({ isActive }) =>
+                        `hover:text-primary text-sm font-medium transition-colors ${
+                          isActive ? "text-foreground" : "text-muted-foreground"
+                        }`
+                      }
+                    >
+                      Sign Up
+                    </NavLink>
+                  </>
+                )}
               </div>
             </div>
             <button
