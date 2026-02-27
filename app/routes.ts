@@ -6,5 +6,5 @@ export default [
   route("signup", "./routes/signup.tsx"),
   route("login", "./routes/login.tsx"),
   route("profile", "./routes/profile.tsx"),
-  route("api/auth/*", "./routes/api.auth.$.ts"),
+  // Note: API routes for Better Auth are handled directly by the server, not through React Router
 ] satisfies RouteConfig;
