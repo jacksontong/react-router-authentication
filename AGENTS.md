@@ -115,10 +115,12 @@ From `.editorconfig`:
 yarn dev        # Start development server (http://localhost:5173)
 yarn build      # Build for production
 yarn start      # Serve production build
-yarn lint       # Run ESLint
-yarn format     # Format code with Prettier
+yarn lint       # Run ESLint (fix code quality issues)
+yarn format     # Format code with Prettier (fix formatting)
 yarn typecheck  # Check TypeScript types
 ```
+
+**Note for Agents**: Always run `yarn lint` and `yarn format` after modifying code files.
 
 ## Important Context for Agents
 
@@ -142,6 +144,23 @@ yarn typecheck  # Check TypeScript types
 1. Use `yarn add` (not npm)
 2. Prefer React Router patterns over external routing libraries
 3. Check Tailwind v4 compatibility for UI libraries
+
+### Code Quality Workflow
+
+**IMPORTANT**: After modifying any code, always run these commands to ensure code quality:
+
+```bash
+yarn lint      # Fix linting issues
+yarn format    # Format code with Prettier
+```
+
+These commands should be run:
+- After creating or modifying any TypeScript/JavaScript files
+- After creating or modifying React components
+- Before committing code changes
+- After resolving merge conflicts
+
+Running these ensures the codebase maintains consistent style and catches potential issues early.
 
 ### File Naming Conventions
 
