@@ -25,6 +25,9 @@ export default function App() {
   const [isDark, setIsDark] = useState(false);
   const { data: session } = authClient.useSession();
 
+  // Check if user is actually authenticated
+  const isAuthenticated = !!session?.user;
+
   useEffect(() => {
     // Check system preference on mount
     const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -75,7 +78,7 @@ export default function App() {
                 >
                   About
                 </NavLink>
-                {session ? (
+                {isAuthenticated ? (
                   <>
                     <NavLink
                       to="/profile"
