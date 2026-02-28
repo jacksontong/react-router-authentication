@@ -107,7 +107,7 @@ export default function App() {
                     </NavLink>
                     <button
                       onClick={handleSignOut}
-                      className="hover:text-primary text-muted-foreground text-sm font-medium transition-colors"
+                      className="hover:text-primary text-muted-foreground cursor-pointer text-sm font-medium transition-colors"
                     >
                       Logout
                     </button>
