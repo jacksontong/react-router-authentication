@@ -6,6 +6,7 @@ import {
   ScrollRestoration,
   NavLink,
   useLoaderData,
+  useNavigate,
 } from "react-router";
 import { useEffect, useState } from "react";
 import { authClient } from "@/lib/auth.client";
@@ -38,6 +39,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
 export default function App() {
   const { session } = useLoaderData<typeof loader>();
+  const navigate = useNavigate();
   const [isDark, setIsDark] = useState(false);
 
   // Check if user is actually authenticated
@@ -63,6 +65,7 @@ export default function App() {
 
   const handleSignOut = async () => {
     await authClient.signOut();
+    navigate("/", { replace: true });
   };
 
   return (
