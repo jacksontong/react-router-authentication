@@ -1,10 +1,13 @@
 import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Link, useNavigate } from "react-router";
 import type { Route } from "./+types/signup";
 import { authClient } from "@/lib/auth.client";
 import { requireGuest } from "@/lib/route-guards.server";
 import { Button } from "@/components/ui/button";
 import { FormInput } from "@/components/ui/form-field";
+import { signupSchema, type SignupFormData } from "@/lib/schemas/auth";
 
 // Redirect authenticated users to home page
 export async function loader({ request }: Route.LoaderArgs) {
@@ -21,38 +24,37 @@ export function meta() {
 
 export default function SignUp() {
   const navigate = useNavigate();
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = async (e: React.SubmitEvent) => {
-    e.preventDefault();
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<SignupFormData>({
+    resolver: zodResolver(signupSchema),
+  });
+
+  const onSubmit = async (data: SignupFormData) => {
     setError("");
-    setIsLoading(true);
 
     try {
-      const { data, error: signUpError } = await authClient.signUp.email({
-        email,
-        password,
-        name: `${firstName} ${lastName}`.trim(),
+      const { data: authData, error: signUpError } = await authClient.signUp.email({
+        email: data.email,
+        password: data.password,
+        name: `${data.firstName} ${data.lastName}`.trim(),
       });
 
       if (signUpError) {
         setError(signUpError.message || "Failed to sign up. Please try again.");
-        setIsLoading(false);
         return;
       }
 
-      if (data) {
+      if (authData) {
         // Successfully signed up, redirect to profile
         navigate("/profile");
       }
     } catch {
       setError("An unexpected error occurred. Please try again.");
-      setIsLoading(false);
     }
   };
 
@@ -64,7 +66,7 @@ export default function SignUp() {
           <p className="text-muted-foreground">Sign up to get started with SnapFlow</p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           {error && (
             <div className="bg-destructive/10 text-destructive rounded-md border border-red-500/50 p-3 text-sm">
               {error}
@@ -75,49 +77,46 @@ export default function SignUp() {
             label="First Name"
             id="firstName"
             type="text"
-            value={firstName}
-            onChange={(e) => setFirstName(e.target.value)}
-            required
-            disabled={isLoading}
+            error={errors.firstName?.message}
+            disabled={isSubmitting}
             placeholder="John"
+            {...register("firstName")}
           />
 
           <FormInput
             label="Last Name"
             id="lastName"
             type="text"
-            value={lastName}
-            onChange={(e) => setLastName(e.target.value)}
-            required
-            disabled={isLoading}
+            error={errors.lastName?.message}
+            disabled={isSubmitting}
             placeholder="Doe"
+            {...register("lastName")}
           />
 
           <FormInput
             label="Email"
             id="email"
             type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-            disabled={isLoading}
+            error={errors.email?.message}
+            disabled={isSubmitting}
             placeholder="john.doe@example.com"
+            autoComplete="email"
+            {...register("email")}
           />
 
           <FormInput
             label="Password"
             id="password"
             type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            disabled={isLoading}
+            error={errors.password?.message}
+            disabled={isSubmitting}
             placeholder="••••••••"
-            minLength={8}
+            autoComplete="new-password"
+            {...register("password")}
           />
 
-          <Button type="submit" className="w-full" disabled={isLoading}>
-            {isLoading ? "Creating account..." : "Sign Up"}
+          <Button type="submit" className="w-full" disabled={isSubmitting}>
+            {isSubmitting ? "Creating account..." : "Sign Up"}
           </Button>
         </form>
 

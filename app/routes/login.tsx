@@ -1,10 +1,13 @@
 import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Link, useNavigate } from "react-router";
 import type { Route } from "./+types/login";
 import { authClient } from "@/lib/auth.client";
 import { requireGuest } from "@/lib/route-guards.server";
 import { Button } from "@/components/ui/button";
 import { FormInput } from "@/components/ui/form-field";
+import { loginSchema, type LoginFormData } from "@/lib/schemas/auth";
 
 // Redirect authenticated users to home page
 export async function loader({ request }: Route.LoaderArgs) {
@@ -21,35 +24,36 @@ export function meta() {
 
 export default function Login() {
   const navigate = useNavigate();
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = async (e: React.SubmitEvent) => {
-    e.preventDefault();
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<LoginFormData>({
+    resolver: zodResolver(loginSchema),
+  });
+
+  const onSubmit = async (data: LoginFormData) => {
     setError("");
-    setIsLoading(true);
 
     try {
-      const { data, error: signInError } = await authClient.signIn.email({
-        email,
-        password,
+      const { data: authData, error: signInError } = await authClient.signIn.email({
+        email: data.email,
+        password: data.password,
       });
 
       if (signInError) {
         setError(signInError.message || "Invalid email or password.");
-        setIsLoading(false);
         return;
       }
 
-      if (data) {
+      if (authData) {
         // Successfully signed in, redirect to profile
         navigate("/profile");
       }
     } catch {
       setError("An unexpected error occurred. Please try again.");
-      setIsLoading(false);
     }
   };
 
@@ -61,7 +65,7 @@ export default function Login() {
           <p className="text-muted-foreground">Sign in to your account</p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           {error && (
             <div className="bg-destructive/10 text-destructive rounded-md border border-red-500/50 p-3 text-sm">
               {error}
@@ -72,28 +76,26 @@ export default function Login() {
             label="Email"
             id="email"
             type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-            disabled={isLoading}
+            error={errors.email?.message}
+            disabled={isSubmitting}
             placeholder="john.doe@example.com"
             autoComplete="email"
+            {...register("email")}
           />
 
           <FormInput
             label="Password"
             id="password"
             type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-            disabled={isLoading}
+            error={errors.password?.message}
+            disabled={isSubmitting}
             placeholder="••••••••"
             autoComplete="current-password"
+            {...register("password")}
           />
 
-          <Button type="submit" className="w-full" disabled={isLoading}>
-            {isLoading ? "Signing in..." : "Sign In"}
+          <Button type="submit" className="w-full" disabled={isSubmitting}>
+            {isSubmitting ? "Signing in..." : "Sign In"}
           </Button>
         </form>
 
