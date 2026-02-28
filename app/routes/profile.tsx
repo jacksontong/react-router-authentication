@@ -1,8 +1,21 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router";
+import { redirect } from "react-router";
+import type { Route } from "./+types/profile";
 import { authClient } from "@/lib/auth.client";
+import { auth } from "@/lib/auth.server";
 import { Button } from "@/components/ui/button";
 import { FormInput } from "@/components/ui/form-field";
+
+// Protect this route - redirect unauthenticated users to login
+export async function loader({ request }: Route.LoaderArgs) {
+  const session = await auth.api.getSession({ headers: request.headers });
+
+  if (!session) {
+    throw redirect("/login");
+  }
+
+  return null;
+}
 
 export function meta() {
   return [
@@ -12,20 +25,12 @@ export function meta() {
 }
 
 export default function Profile() {
-  const navigate = useNavigate();
   const { data: session, isPending } = authClient.useSession();
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-
-  // Redirect to login if not authenticated
-  useEffect(() => {
-    if (!isPending && !session) {
-      navigate("/login");
-    }
-  }, [isPending, session, navigate]);
 
   // Initialize form with user data
   useEffect(() => {
