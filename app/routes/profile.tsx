@@ -1,19 +1,13 @@
 import { useState, useEffect } from "react";
-import { redirect } from "react-router";
 import type { Route } from "./+types/profile";
 import { authClient } from "@/lib/auth.client";
-import { auth } from "@/lib/auth.server";
+import { requireAuth } from "@/lib/route-guards.server";
 import { Button } from "@/components/ui/button";
 import { FormInput } from "@/components/ui/form-field";
 
 // Protect this route - redirect unauthenticated users to login
 export async function loader({ request }: Route.LoaderArgs) {
-  const session = await auth.api.getSession({ headers: request.headers });
-
-  if (!session) {
-    throw redirect("/login");
-  }
-
+  await requireAuth(request);
   return null;
 }
 

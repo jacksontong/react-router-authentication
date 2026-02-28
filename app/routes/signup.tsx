@@ -1,19 +1,14 @@
 import { useState } from "react";
-import { Link, useNavigate, redirect } from "react-router";
+import { Link, useNavigate } from "react-router";
 import type { Route } from "./+types/signup";
 import { authClient } from "@/lib/auth.client";
-import { auth } from "@/lib/auth.server";
+import { requireGuest } from "@/lib/route-guards.server";
 import { Button } from "@/components/ui/button";
 import { FormInput } from "@/components/ui/form-field";
 
 // Redirect authenticated users to home page
 export async function loader({ request }: Route.LoaderArgs) {
-  const session = await auth.api.getSession({ headers: request.headers });
-
-  if (session) {
-    throw redirect("/");
-  }
-
+  await requireGuest(request);
   return null;
 }
 
