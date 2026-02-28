@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useLoaderData } from "react-router";
 import type { Route } from "./+types/profile";
 import { authClient } from "@/lib/auth.client";
 import { requireAuth } from "@/lib/route-guards.server";
@@ -7,8 +8,8 @@ import { FormInput } from "@/components/ui/form-field";
 
 // Protect this route - redirect unauthenticated users to login
 export async function loader({ request }: Route.LoaderArgs) {
-  await requireAuth(request);
-  return null;
+  const session = await requireAuth(request);
+  return { session };
 }
 
 export function meta() {
@@ -19,7 +20,7 @@ export function meta() {
 }
 
 export default function Profile() {
-  const { data: session, isPending } = authClient.useSession();
+  const { session } = useLoaderData<typeof loader>();
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [error, setError] = useState("");
@@ -61,20 +62,6 @@ export default function Profile() {
       setIsLoading(false);
     }
   };
-
-  // Show loading state while checking authentication
-  if (isPending) {
-    return (
-      <div className="container mx-auto flex min-h-[calc(100vh-200px)] items-center justify-center px-4 py-16">
-        <div className="text-muted-foreground">Loading...</div>
-      </div>
-    );
-  }
-
-  // Don't render if no session (will redirect)
-  if (!session) {
-    return null;
-  }
 
   return (
     <div className="container mx-auto px-4 py-16">

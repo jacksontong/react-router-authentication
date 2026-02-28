@@ -2,6 +2,33 @@
 
 This file demonstrates various patterns for using route guards in React Router 7.
 
+## Important: SSR Compatibility
+
+⚠️ **Always use `useLoaderData()` instead of client-side hooks like `authClient.useSession()`** when SSR is enabled. Return the session data from your loader to avoid "Cannot read properties of undefined" errors on page refresh.
+
+✅ **Correct:**
+
+```typescript
+export async function loader({ request }: Route.LoaderArgs) {
+  const session = await requireAuth(request);
+  return { session }; // Return session from loader
+}
+
+export default function MyPage() {
+  const { session } = useLoaderData<typeof loader>(); // Use loader data
+  return <div>{session.user.email}</div>;
+}
+```
+
+❌ **Incorrect (breaks on SSR/refresh):**
+
+```typescript
+export default function MyPage() {
+  const { data: session } = authClient.useSession(); // ❌ Fails during SSR
+  return <div>{session.user.email}</div>;
+}
+```
+
 ## Basic Protection
 
 ### Require Authentication
@@ -11,8 +38,8 @@ import type { Route } from "./+types/dashboard";
 import { requireAuth } from "@/lib/route-guards.server";
 
 export async function loader({ request }: Route.LoaderArgs) {
-  await requireAuth(request);
-  return null;
+  const session = await requireAuth(request);
+  return { session }; // Always return session for SSR
 }
 ```
 
