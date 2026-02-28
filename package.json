@@ -8,7 +8,8 @@
     "start": "react-router-serve ./build/server/index.js",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "db:studio": "drizzle-kit studio & sleep 2 && xdg-open https://local.drizzle.studio"
   },
   "dependencies": {
     "@react-router/node": "^7.1.0",
