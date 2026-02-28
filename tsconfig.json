@@ -12,10 +12,17 @@
     "jsx": "react-jsx",
     "noEmit": true,
     "allowImportingTsExtensions": true,
+    "types": ["vite/client"],
     "paths": {
       "@/*": ["./app/*"]
-    }
+    },
+    "rootDirs": [".", ".react-router/types"]
   },
-  "include": ["app/**/*", "vite.config.ts", "react-router.config.ts"],
+  "include": [
+    "app/**/*",
+    "vite.config.ts",
+    "react-router.config.ts",
+    ".react-router/types/**/*"
+  ],
   "exclude": ["node_modules"]
 }

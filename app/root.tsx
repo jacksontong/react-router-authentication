@@ -1,7 +1,22 @@
-import { Links, Meta, Outlet, Scripts, ScrollRestoration, NavLink } from "react-router";
+import {
+  Links,
+  Meta,
+  Outlet,
+  Scripts,
+  ScrollRestoration,
+  NavLink,
+  useLoaderData,
+} from "react-router";
 import { useEffect, useState } from "react";
 import { authClient } from "@/lib/auth.client";
+import { auth } from "@/lib/auth.server";
+import type { Route } from "./+types/root";
 import "./app.css";
+
+export async function loader({ request }: Route.LoaderArgs) {
+  const session = await auth.api.getSession({ headers: request.headers });
+  return { session };
+}
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -22,8 +37,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
+  const { session } = useLoaderData<typeof loader>();
   const [isDark, setIsDark] = useState(false);
-  const { data: session } = authClient.useSession();
 
   // Check if user is actually authenticated
   const isAuthenticated = !!session?.user;
